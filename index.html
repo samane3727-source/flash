@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلش‌کارت‌های علوم پایه هشتم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-orange: #FF6B35;
+            --primary-yellow: #FFA62B;
+            --warm-red: #D7263D;
+            --warm-purple: #6A0572;
+            --warm-blue: #1A659E;
+            --warm-green: #4CB944;
+            --warm-brown: #8C5E3C;
+            --light-bg: #FFF8F0;
+            --card-bg: #FFFFFF;
+            --shadow: rgba(255, 107, 53, 0.15);
+            --text-dark: #2D3748;
+            --text-light: #4A5568;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFE8D6 0%, #FFD1BA 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-yellow) 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px var(--shadow);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .flashcard-container {
+            perspective: 1500px;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+        }
+        
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 25px;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #f9f9f9 100%);
+            color: var(--text-dark);
+            justify-content: space-between;
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #f9f9f9 100%);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            justify-content: space-between;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-number {
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+        }
+        
+        .card-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .card-question, .card-answer {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .card-hint {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-yellow) 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .card-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .mini-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mini-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .mini-card.active {
+            border-color: var(--primary-orange);
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 100%);
+        }
+        
+        .mini-card-number {
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .mini-card-text {
+            font-size: 0.9rem;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            max-width: 600px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-yellow) 100%);
+            border-radius: 5px;
+            width: 5%;
+            transition: width 0.5s ease;
+        }
+        
+        /* رنگ‌های دسته‌بندی */
+        .energy-color {
+            background: linear-gradient(90deg, var(--warm-blue) 0%, #3A86FF 100%);
+        }
+        
+        .biology-color {
+            background: linear-gradient(90deg, var(--warm-green) 0%, #2ECC71 100%);
+        }
+        
+        .geology-color {
+            background: linear-gradient(90deg, var(--warm-brown) 0%, #A86454 100%);
+        }
+        
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .flashcard-container {
+                height: 350px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card-question, .card-answer {
+                font-size: 1.5rem;
+            }
+            
+            .card-list {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .controls {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .flashcard-container {
+                height: 300px;
+            }
+            
+            .card-question, .card-answer {
+                font-size: 1.3rem;
+            }
+            
+            .card-content {
+                padding: 10px 0;
+            }
+            
+            .card-list {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .mini-card-text {
+                font-size: 0.8rem;
+            }
+            
+            header {
+                padding: 15px;
+            }
+        }
+        
+        .flip-icon {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+        
+        .card-category {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> فلش‌کارت‌های علوم پایه هشتم</h1>
+            <p class="subtitle">۲۰ کارت آموزشی برای یادگیری مؤثر علوم</p>
+            <div class="card-counter">
+                <div class="counter-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>انرژی: ۱۰ کارت</span>
+                </div>
+                <div class="counter-item">
+                    <i class="fas fa-seedling"></i>
+                    <span>زیست‌شناسی: ۵ کارت</span>
+                </div>
+                <div class="counter-item">
+                    <i class="fas fa-mountain"></i>
+                    <span>زمین‌شناسی: ۵ کارت</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <div class="card-header">
+                            <div class="card-number energy-color" id="card-number">
+                                <i class="fas fa-bolt card-icon"></i>
+                                <span id="card-num">1</span>
+                            </div>
+                            <div class="card-category energy-color" id="card-category">انرژی</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-question" id="card-question">سؤال نمایش داده می‌شود</div>
+                            <div class="card-hint">
+                                <i class="fas fa-hand-point-up"></i>
+                                برای مشاهده پاسخ روی کارت کلیک کنید
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div id="card-front-footer">فلش‌کارت علوم پایه هشتم</div>
+                            <div><i class="fas fa-sync-alt"></i> قابل چرخش</div>
+                        </div>
+                        <div class="flip-icon">
+                            <i class="fas fa-redo-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="card-face card-back">
+                        <div class="card-header">
+                            <div class="card-number energy-color">
+                                <i class="fas fa-bolt card-icon"></i>
+                                <span id="card-num-back">1</span>
+                            </div>
+                            <div class="card-category energy-color" id="card-category-back">انرژی</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-answer" id="card-answer">پاسخ نمایش داده می‌شود</div>
+                            <div class="card-hint">
+                                <i class="fas fa-hand-point-up"></i>
+                                برای مشاهده سؤال روی کارت کلیک کنید
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div>فلش‌کارت علوم پایه هشتم</div>
+                            <div><i class="fas fa-lightbulb"></i> پاسخ صحیح</div>
+                        </div>
+                        <div class="flip-icon">
+                            <i class="fas fa-redo-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-secondary" id="prev-btn">
+                    <i class="fas fa-arrow-right"></i> کارت قبلی
+                </button>
+                <button class="btn btn-primary" id="flip-btn">
+                    <i class="fas fa-sync-alt"></i> چرخاندن کارت
+                </button>
+                <button class="btn btn-primary" id="shuffle-btn">
+                    <i class="fas fa-random"></i> تصادفی
+                </button>
+                <button class="btn btn-secondary" id="next-btn">
+                    کارت بعدی <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            
+            <div class="card-list" id="card-list">
+                <!-- کارت‌های کوچک اینجا تولید می‌شوند -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // داده‌های فلش‌کارت‌ها
+        const flashcards = [
+            {
+                id: 1,
+                category: "energy",
+                question: "انرژی چیست؟",
+                answer: "توانایی انجام کار یا ایجاد تغییر در یک جسم",
+                icon: "fa-bolt"
+            },
+            {
+                id: 2,
+                category: "energy",
+                question: "چند نوع انرژی داریم؟ نام ببرید.",
+                answer: "حرکتی، پتانسیل، گرمایی، الکتریکی، نوری، شیمیایی، صوتی",
+                icon: "fa-bolt"
+            },
+            {
+                id: 3,
+                category: "energy",
+                question: "انرژی پتانسیل به چه چیزی بستگی دارد؟",
+                answer: "جرم جسم، ارتفاع و نیروی گرانش",
+                icon: "fa-weight-hanging"
+            },
+            {
+                id: 4,
+                category: "energy",
+                question: "انرژی جنبشی چیست؟",
+                answer: "انرژی ناشی از حرکت جسم",
+                icon: "fa-running"
+            },
+            {
+                id: 5,
+                category: "energy",
+                question: "تبدیل انرژی یعنی چه؟",
+                answer: "تغییر یک نوع انرژی به نوع دیگر (مثلاً الکتریکی به نوری)",
+                icon: "fa-exchange-alt"
+            },
+            {
+                id: 6,
+                category: "energy",
+                question: "ماده چیست؟",
+                answer: "هر چیزی که جرم دارد و فضا اشغال می‌کند",
+                icon: "fa-atom"
+            },
+            {
+                id: 7,
+                category: "energy",
+                question: "عنصر چیست؟",
+                answer: "ماده‌ای خالص که از یک نوع اتم ساخته شده است",
+                icon: "fa-atom"
+            },
+            {
+                id: 8,
+                category: "energy",
+                question: "تفاوت عنصر و ترکیب چیست؟",
+                answer: "عنصر یک نوع اتم دارد، ترکیب از چند نوع اتم تشکیل شده است",
+                icon: "fa-vial"
+            },
+            {
+                id: 9,
+                category: "energy",
+                question: "تغییر فیزیکی چیست؟",
+                answer: "تغییری که ماده جدیدی تولید نمی‌کند (مثل ذوب شدن)",
+                icon: "fa-temperature-high"
+            },
+            {
+                id: 10,
+                category: "energy",
+                question: "تغییر شیمیایی چیست؟",
+                answer: "تغییری که ماده جدید تولید می‌کند (مثل سوختن)",
+                icon: "fa-fire"
+            },
+            {
+                id: 11,
+                category: "biology",
+                question: "سلول چیست؟",
+                answer: "کوچک‌ترین واحد زنده بدن جانداران",
+                icon: "fa-microscope"
+            },
+            {
+                id: 12,
+                category: "biology",
+                question: "تفاوت سلول گیاهی و جانوری چیست؟",
+                answer: "سلول گیاهی دیواره سلولی و کلروپلاست دارد",
+                icon: "fa-seedling"
+            },
+            {
+                id: 13,
+                category: "biology",
+                question: "بافت چیست؟",
+                answer: "مجموعه‌ای از سلول‌های مشابه با کار مشترک",
+                icon: "fa-layer-group"
+            },
+            {
+                id: 14,
+                category: "biology",
+                question: "دستگاه در بدن انسان چیست؟",
+                answer: "مجموعه‌ای از اندام‌ها که یک وظیفه مشخص دارند",
+                icon: "fa-heartbeat"
+            },
+            {
+                id: 15,
+                category: "biology",
+                question: "فتوسنتز چیست؟",
+                answer: "فرایندی که گیاهان با نور خورشید غذا تولید می‌کنند",
+                icon: "fa-sun"
+            },
+            {
+                id: 16,
+                category: "geology",
+                question: "سنگ‌ها چگونه تشکیل می‌شوند؟",
+                answer: "از سرد شدن مواد مذاب یا تجمع رسوبات",
+                icon: "fa-mountain"
+            },
+            {
+                id: 17,
+                category: "geology",
+                question: "انواع سنگ‌ها را نام ببرید.",
+                answer: "آذرین، رسوبی، دگرگونی",
+                icon: "fa-gem"
+            },
+            {
+                id: 18,
+                category: "geology",
+                question: "فرسایش چیست؟",
+                answer: "جابه‌جایی و سایش سنگ‌ها توسط آب، باد یا یخ",
+                icon: "fa-wind"
+            },
+            {
+                id: 19,
+                category: "geology",
+                question: "زلزله چگونه ایجاد می‌شود؟",
+                answer: "بر اثر آزاد شدن انرژی در گسل‌های زمین",
+                icon: "fa-house-damage"
+            },
+            {
+                id: 20,
+                category: "geology",
+                question: "گسل چیست؟",
+                answer: "شکستگی در پوسته زمین که دو طرف آن جابه‌جا می‌شوند",
+                icon: "fa-layer-group"
+            }
+        ];
+
+        // متغیرهای حالت
+        let currentCardIndex = 0;
+        let isShuffled = false;
+        let originalOrder = [...flashcards];
+        let shuffledOrder = [];
+
+        // عناصر DOM
+        const flashcardElement = document.getElementById('flashcard');
+        const cardQuestionElement = document.getElementById('card-question');
+        const cardAnswerElement = document.getElementById('card-answer');
+        const cardNumberElement = document.getElementById('card-num');
+        const cardNumberBackElement = document.getElementById('card-num-back');
+        const cardCategoryElement = document.getElementById('card-category');
+        const cardCategoryBackElement = document.getElementById('card-category-back');
+        const cardIconElement = document.querySelector('.card-icon');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const flipBtn = document.getElementById('flip-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const cardListElement = document.getElementById('card-list');
+        const progressElement = document.getElementById('progress');
+
+        // تابع برای دریافت اطلاعات دسته‌بندی
+        function getCategoryInfo(category) {
+            const categories = {
+                energy: {
+                    name: "انرژی",
+                    colorClass: "energy-color",
+                    icon: "fa-bolt"
+                },
+                biology: {
+                    name: "زیست‌شناسی",
+                    colorClass: "biology-color",
+                    icon: "fa-seedling"
+                },
+                geology: {
+                    name: "زمین‌شناسی",
+                    colorClass: "geology-color",
+                    icon: "fa-mountain"
+                }
+            };
+            return categories[category] || categories.energy;
+        }
+
+        // تابع برای به‌روزرسانی کارت
+        function updateCard() {
+            const card = isShuffled ? shuffledOrder[currentCardIndex] : flashcards[currentCardIndex];
+            const categoryInfo = getCategoryInfo(card.category);
+            
+            // به‌روزرسانی محتوای کارت
+            cardQuestionElement.textContent = card.question;
+            cardAnswerElement.textContent = card.answer;
+            cardNumberElement.textContent = card.id;
+            cardNumberBackElement.textContent = card.id;
+            
+            // به‌روزرسانی دسته‌بندی
+            cardCategoryElement.textContent = categoryInfo.name;
+            cardCategoryBackElement.textContent = categoryInfo.name;
+            
+            // به‌روزرسانی رنگ و آیکون
+            const cardNumberElements = document.querySelectorAll('.card-number');
+            const cardCategoryElements = document.querySelectorAll('.card-category');
+            const cardIcons = document.querySelectorAll('.card-icon');
+            
+            cardNumberElements.forEach(el => {
+                el.className = 'card-number ' + categoryInfo.colorClass;
+            });
+            
+            cardCategoryElements.forEach(el => {
+                el.className = 'card-category ' + categoryInfo.colorClass;
+            });
+            
+            cardIcons.forEach(icon => {
+                icon.className = 'fas card-icon ' + categoryInfo.icon;
+            });
+            
+            // به‌روزرسانی کارت‌های کوچک
+            updateMiniCards();
+            
+            // به‌روزرسانی نوار پیشرفت
+            updateProgress();
+            
+            // اطمینان از اینکه کارت در حالت رو باشد
+            flashcardElement.classList.remove('flipped');
+        }
+
+        // تابع برای به‌روزرسانی کارت‌های کوچک
+        function updateMiniCards() {
+            cardListElement.innerHTML = '';
+            
+            const cards = isShuffled ? shuffledOrder : flashcards;
+            
+            cards.forEach((card, index) => {
+                const categoryInfo = getCategoryInfo(card.category);
+                
+                const miniCard = document.createElement('div');
+                miniCard.className = `mini-card ${index === currentCardIndex ? 'active' : ''}`;
+                miniCard.dataset.index = index;
+                
+                miniCard.innerHTML = `
+                    <div class="mini-card-number ${categoryInfo.colorClass}">${card.id}</div>
+                    <div class="mini-card-text">${card.question}</div>
+                    <i class="fas ${categoryInfo.icon}"></i>
+                `;
+                
+                miniCard.addEventListener('click', () => {
+                    currentCardIndex = index;
+                    updateCard();
+                });
+                
+                cardListElement.appendChild(miniCard);
+            });
+        }
+
+        // تابع برای به‌روزرسانی نوار پیشرفت
+        function updateProgress() {
+            const progress = ((currentCardIndex + 1) / flashcards.length) * 100;
+            progressElement.style.width = `${progress}%`;
+        }
+
+        // تابع برای بهم ریختن کارت‌ها
+        function shuffleCards() {
+            shuffledOrder = [...flashcards];
+            for (let i = shuffledOrder.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledOrder[i], shuffledOrder[j]] = [shuffledOrder[j], shuffledOrder[i]];
+            }
+            isShuffled = true;
+            currentCardIndex = 0;
+            shuffleBtn.innerHTML = '<i class="fas fa-sort-amount-down"></i> مرتب‌سازی';
+            updateCard();
+        }
+
+        // تابع برای مرتب‌سازی کارت‌ها
+        function sortCards() {
+            isShuffled = false;
+            currentCardIndex = 0;
+            shuffleBtn.innerHTML = '<i class="fas fa-random"></i> تصادفی';
+            updateCard();
+        }
+
+        // اضافه کردن event listeners
+        flashcardElement.addEventListener('click', () => {
+            flashcardElement.classList.toggle('flipped');
+        });
+
+        flipBtn.addEventListener('click', () => {
+            flashcardElement.classList.toggle('flipped');
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const cards = isShuffled ? shuffledOrder : flashcards;
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                updateCard();
+            }
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            if (isShuffled) {
+                sortCards();
+            } else {
+                shuffleCards();
+            }
+        });
+
+        // پشتیبانی از کلیدهای صفحه‌کلید
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowRight':
+                case 'Right':
+                    if (currentCardIndex > 0) {
+                        currentCardIndex--;
+                        updateCard();
+                    }
+                    break;
+                case 'ArrowLeft':
+                case 'Left':
+                    const cards = isShuffled ? shuffledOrder : flashcards;
+                    if (currentCardIndex < cards.length - 1) {
+                        currentCardIndex++;
+                        updateCard();
+                    }
+                    break;
+                case ' ':
+                case 'Spacebar':
+                    flashcardElement.classList.toggle('flipped');
+                    e.preventDefault();
+                    break;
+            }
+        });
+
+        // راه‌اندازی اولیه
+        updateCard();
+    </script>
+</body>
+</html>
